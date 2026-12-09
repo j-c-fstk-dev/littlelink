@@ -1,7 +1,7 @@
 # Como editar o site NateJorgeK
 
 Todo o conteúdo do site fica no arquivo **`dados.yml`**: nome, bio, foto,
-redes sociais, produtos da Shopee, categorias do filtro, aviso de afiliado e rodapé.
+redes sociais, seções de produtos (com miniaturas e filtros), aviso de afiliado e rodapé.
 Não precisa mexer no HTML.
 
 ## Editando pelo GitHub (computador ou celular)
@@ -11,20 +11,51 @@ Não precisa mexer no HTML.
 3. Faça a mudança e clique em **Commit changes**.
 4. Em 1 a 2 minutos o site atualiza sozinho.
 
-## Adicionando um produto
+## Seções
 
-Copie um bloco inteiro de produto e cole embaixo do último:
+As seções ficam na lista `secoes:` e aparecem no site na mesma ordem.
+Hoje existem duas: **nossos produtos** e **achadinhos da Shopee**.
+
+Cada seção pode ter um de dois estilos:
+- `estilo: cards`: cards grandes com a miniatura em cima, 2 por linha no celular.
+- `estilo: lista`: uma linha por item, com a miniatura pequena do lado e o botão à direita.
+
+### Criando uma seção nova
+
+Copie uma seção inteira (do `- titulo:` até o último item dela) e cole no
+final da lista `secoes:`, trocando título, texto e itens. Exemplo:
 
 ```yaml
-    - nome: Nome do produto
-      frase: frase curtinha
-      link: https://s.shopee.com.br/seu-link
-      categoria: casa
-      emoji: 🛍️
-      cor: peach
+  - titulo: parceiros
+    texto: Marcas que a gente ama.
+    estilo: lista
+    botao: conhecer →
+    itens:
+      - nome: Nome do parceiro
+        frase: cupom NATE10
+        link: https://site-do-parceiro.com
+        foto: images/produtos/parceiro.jpg
 ```
 
-Os espaços no começo das linhas precisam ficar iguais aos dos outros produtos.
+Para apagar uma seção, apague o bloco dela inteiro.
+Uma seção sem itens não aparece no site.
+
+## Adicionando um item numa seção
+
+Copie um item inteiro (do `- nome:` até o último campo dele) e cole embaixo
+do último item da mesma seção:
+
+```yaml
+      - nome: Nome do produto
+        frase: frase curtinha
+        preco: "R$ 49,90"
+        link: https://s.shopee.com.br/seu-link
+        categoria: casa
+        emoji: 🛍️
+        cor: peach
+```
+
+Os espaços no começo das linhas precisam ficar iguais aos dos outros itens.
 
 ## Colocando foto em um produto
 

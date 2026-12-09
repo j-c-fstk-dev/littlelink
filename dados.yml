@@ -46,71 +46,104 @@ redes:
     cor: butter
 
 
-# ---------- Achadinhos da Shopee ----------
-achadinhos:
-  titulo: achadinhos da Shopee
-  texto: Coisas que a gente testou, usa no dia a dia e indica de coração.
+# ---------- Seções ----------
+# Cada item desta lista é uma seção do site, na ordem em que aparece.
+# Para criar uma seção nova, copie uma seção inteira (do "- titulo" até o
+# último item dela) e cole no final da lista.
+#
+# Campos da seção:
+#   titulo:     título escrito à mão (obrigatório)
+#   texto:      frase embaixo do título (opcional)
+#   estilo:     "cards" (cards grandes, 2 por linha)
+#               ou "lista" (uma linha por item, com miniatura do lado)
+#   botao:      texto padrão do botão dos itens (opcional)
+#   afiliado:   true se os links forem de afiliado (avisa os buscadores)
+#   categorias: botões de filtro (opcional; apague a linha para não ter filtro)
+#   itens:      os produtos/links da seção
+#
+# Campos de cada item:
+#   nome:      nome (obrigatório)
+#   link:      link (obrigatório)
+#   frase:     frase curtinha escrita à mão (opcional)
+#   preco:     preço, ex.: "R$ 49,90" (opcional)
+#   categoria: uma das categorias da seção (opcional)
+#   foto:      miniatura, ex.: images/produtos/vela.jpg (opcional, de preferência quadrada)
+#   emoji:     aparece no lugar da foto, se não tiver foto (opcional)
+#   cor:       fundo da miniatura sem foto: blush, sage, butter, peach ou lavender
+#   botao:     texto do botão só deste item (opcional)
+secoes:
 
-  # Os botões de filtro. Use os mesmos nomes no campo "categoria" dos produtos.
-  # Deixe a lista vazia ( categorias: [] ) para esconder o filtro.
-  categorias:
-    - casa
-    - cozinha
-    - beleza
-    - plantas
+  - titulo: nossos produtos
+    texto: Feitos por nós, com calma e carinho.
+    estilo: lista
+    botao: quero →
+    itens:
+      - nome: Produto exemplo 1
+        frase: troque pelo nome do seu produto
+        preco: "R$ 00,00"
+        link: https://exemplo.com/produto-1
+        emoji: 🌿
+        cor: sage
 
-  # COMO ADICIONAR UM PRODUTO: copie um bloco inteiro (do "- nome" até o "cor")
-  # e cole embaixo do último, trocando as informações.
-  #   nome:      nome do produto (obrigatório)
-  #   frase:     frase curtinha escrita à mão (opcional)
-  #   link:      seu link de afiliado da Shopee (obrigatório)
-  #   categoria: uma das categorias acima (opcional)
-  #   foto:      caminho da foto, ex.: images/produtos/vela.jpg (opcional)
-  #   emoji:     aparece no lugar da foto, se não tiver foto (opcional)
-  #   cor:       fundo do card sem foto: blush, sage, butter, peach ou lavender (opcional)
-  #   botao:     texto do botão (opcional, padrão "ver na Shopee →")
-  produtos:
-    - nome: Vela aromática de soja
-      frase: cheirinho de casa limpa
-      link: https://s.shopee.com.br/SEU-LINK-1
-      categoria: casa
-      emoji: 🕯️
-      cor: peach
+      - nome: Produto exemplo 2
+        frase: uma frase curtinha sobre ele
+        preco: "R$ 00,00"
+        link: https://exemplo.com/produto-2
+        emoji: 🌼
+        cor: butter
 
-    - nome: Potes de vidro herméticos
-      frase: despensa organizada
-      link: https://s.shopee.com.br/SEU-LINK-2
-      categoria: cozinha
-      emoji: 🫙
-      cor: sage
+  - titulo: achadinhos da Shopee
+    texto: Coisas que a gente testou, usa no dia a dia e indica de coração.
+    estilo: cards
+    botao: ver na Shopee →
+    afiliado: true
+    categorias:
+      - casa
+      - cozinha
+      - beleza
+      - plantas
+    itens:
+      - nome: Vela aromática de soja
+        frase: cheirinho de casa limpa
+        link: https://s.shopee.com.br/SEU-LINK-1
+        categoria: casa
+        emoji: 🕯️
+        cor: peach
 
-    - nome: Óleo vegetal para cabelo
-      frase: nossos cachos agradecem
-      link: https://s.shopee.com.br/SEU-LINK-3
-      categoria: beleza
-      emoji: 🧴
-      cor: blush
+      - nome: Potes de vidro herméticos
+        frase: despensa organizada
+        link: https://s.shopee.com.br/SEU-LINK-2
+        categoria: cozinha
+        emoji: 🫙
+        cor: sage
 
-    - nome: Vaso de cerâmica rústico
-      frase: pra plantinha da janela
-      link: https://s.shopee.com.br/SEU-LINK-4
-      categoria: plantas
-      emoji: 🪴
-      cor: butter
+      - nome: Óleo vegetal para cabelo
+        frase: nossos cachos agradecem
+        link: https://s.shopee.com.br/SEU-LINK-3
+        categoria: beleza
+        emoji: 🧴
+        cor: blush
 
-    - nome: Kit utensílios de bambu
-      frase: bonito e sem plástico
-      link: https://s.shopee.com.br/SEU-LINK-5
-      categoria: cozinha
-      emoji: 🥄
-      cor: lavender
+      - nome: Vaso de cerâmica rústico
+        frase: pra plantinha da janela
+        link: https://s.shopee.com.br/SEU-LINK-4
+        categoria: plantas
+        emoji: 🪴
+        cor: butter
 
-    - nome: Cesto de palha organizador
-      frase: esconde a bagunça com charme
-      link: https://s.shopee.com.br/SEU-LINK-6
-      categoria: casa
-      emoji: 🧺
-      cor: sage
+      - nome: Kit utensílios de bambu
+        frase: bonito e sem plástico
+        link: https://s.shopee.com.br/SEU-LINK-5
+        categoria: cozinha
+        emoji: 🥄
+        cor: lavender
+
+      - nome: Cesto de palha organizador
+        frase: esconde a bagunça com charme
+        link: https://s.shopee.com.br/SEU-LINK-6
+        categoria: casa
+        emoji: 🧺
+        cor: sage
 
 
 # ---------- Aviso de afiliado ----------

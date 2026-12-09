@@ -384,3 +384,66 @@ h1 {
   color: var(--terra-ink);
 }
 .load-error[hidden], .finds[hidden], .note[hidden] { display: none; }
+
+/* ---------- Várias seções ---------- */
+#secoes { display: grid; gap: 3.25rem; }
+
+.find__price {
+  font-weight: 800;
+  font-size: .92rem;
+  color: var(--ink);
+  margin-bottom: .45rem;
+}
+.finds__grid .find__note + .find__price { margin-top: -.3rem; }
+
+/* ---------- Estilo "lista": uma linha por item, com miniatura ---------- */
+.finds__list {
+  display: grid;
+  gap: .9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.finds__list .find { --tilt: -.5deg; }
+.finds__list .find:nth-child(2n) { --tilt: .5deg; }
+
+.finds__list .find a {
+  flex-direction: row;
+  align-items: center;
+  gap: .9rem;
+  padding: .6rem .9rem .6rem .6rem;
+}
+.finds__list .find__thumb,
+.finds__list .find__photo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0;
+  font-size: 2rem;
+  border-radius: 4px;
+}
+.find__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.finds__list .find__note { margin: .05rem 0 .1rem; }
+.finds__list .find__price { margin: 0; }
+.finds__list .find__cta {
+  flex: none;
+  align-self: center;
+  margin: 0;
+  padding: .35rem .7rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 22rem) {
+  .finds__list .find a { flex-wrap: wrap; }
+  .finds__list .find__cta { margin-left: 5.4rem; }
+}

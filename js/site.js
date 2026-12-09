@@ -104,56 +104,82 @@
     });
   }
 
-  // ---------- Achadinhos ----------
-  function montaAchadinhos(dados) {
-    var produtos = (dados && dados.produtos) || [];
-    if (!produtos.length) return;
-
-    $('achadinhos').hidden = false;
-    $('achadinhos-titulo').textContent = dados.titulo || 'achadinhos';
-    if (dados.texto) $('achadinhos-texto').textContent = dados.texto;
-    else $('achadinhos-texto').hidden = true;
-
-    var lista = $('produtos');
-    lista.textContent = '';
-    var itens = [];
-
-    produtos.forEach(function (p, i) {
-      if (!p || !p.nome || !p.link) return;
-      var li = el('li', 'find');
-      li.dataset.categoria = normaliza(p.categoria);
-
-      var a = document.createElement('a');
-      abrirEmNovaAba(a, p.link);
-      a.rel = 'noopener sponsored';
-
-      if (p.foto) {
-        var img = el('img', 'find__photo');
-        img.src = linkSeguro(p.foto);
-        img.alt = p.nome;
-        img.loading = 'lazy';
-        a.appendChild(img);
-      } else {
-        var thumb = el('span', 'find__thumb find__thumb--' + cor(p.cor, i), p.emoji || '🛍️');
-        thumb.setAttribute('aria-hidden', 'true');
-        a.appendChild(thumb);
-      }
-
-      a.appendChild(el('span', 'find__name', p.nome));
-      if (p.frase) a.appendChild(el('span', 'find__note', p.frase));
-      a.appendChild(el('span', 'find__cta', p.botao || 'ver na Shopee →'));
-
-      li.appendChild(a);
-      lista.appendChild(li);
-      itens.push(li);
+  // ---------- Seções (produtos, achadinhos...) ----------
+  function montaSecoes(secoes) {
+    var container = $('secoes');
+    container.textContent = '';
+    (secoes || []).forEach(function (secao, n) {
+      if (!secao) return;
+      var itens = (secao.itens || []).filter(function (p) { return p && p.nome && p.link; });
+      if (!itens.length) return;
+      container.appendChild(montaSecao(secao, itens, n));
     });
-
-    montaFiltros(dados.categorias || [], itens);
   }
 
-  function montaFiltros(categorias, itens) {
-    var grupo = $('filtros');
-    grupo.textContent = '';
+  function montaSecao(secao, itens, n) {
+    var lista = normaliza(secao.estilo) === 'lista';
+    var idTitulo = 'secao-' + n + '-titulo';
+
+    var section = el('section', 'finds' + (lista ? ' finds--list' : ''));
+    section.setAttribute('aria-labelledby', idTitulo);
+
+    var h2 = el('h2');
+    h2.id = idTitulo;
+    h2.appendChild(el('span', 'scribble', secao.titulo || ''));
+    section.appendChild(h2);
+    if (secao.texto) section.appendChild(el('p', 'finds__intro', secao.texto));
+
+    var grupo = el('div', 'filters');
+    grupo.setAttribute('role', 'group');
+    grupo.setAttribute('aria-label', 'Filtrar ' + (secao.titulo || 'itens'));
+    section.appendChild(grupo);
+
+    var ul = el('ul', lista ? 'finds__list' : 'finds__grid');
+    var lis = itens.map(function (p, i) {
+      var li = montaItem(p, i, secao, lista);
+      ul.appendChild(li);
+      return li;
+    });
+    section.appendChild(ul);
+
+    montaFiltros(grupo, secao.categorias || [], lis);
+    return section;
+  }
+
+  function montaItem(p, i, secao, lista) {
+    var li = el('li', 'find');
+    li.dataset.categoria = normaliza(p.categoria);
+
+    var a = document.createElement('a');
+    abrirEmNovaAba(a, p.link);
+    if (secao.afiliado && a.rel) a.rel += ' sponsored';
+
+    // miniatura: foto ou emoji num fundo pastel
+    if (p.foto) {
+      var img = el('img', 'find__photo');
+      img.src = linkSeguro(p.foto);
+      img.alt = lista ? '' : p.nome;
+      img.loading = 'lazy';
+      a.appendChild(img);
+    } else {
+      var thumb = el('span', 'find__thumb find__thumb--' + cor(p.cor, i), p.emoji || '🛍️');
+      thumb.setAttribute('aria-hidden', 'true');
+      a.appendChild(thumb);
+    }
+
+    var corpo = lista ? el('span', 'find__body') : a;
+    corpo.appendChild(el('span', 'find__name', p.nome));
+    if (p.frase) corpo.appendChild(el('span', 'find__note', p.frase));
+    if (p.preco != null && p.preco !== '') corpo.appendChild(el('span', 'find__price', p.preco));
+    if (lista) a.appendChild(corpo);
+
+    a.appendChild(el('span', 'find__cta', p.botao || secao.botao || 'ver →'));
+
+    li.appendChild(a);
+    return li;
+  }
+
+  function montaFiltros(grupo, categorias, itens) {
     if (!categorias.length) { grupo.hidden = true; return; }
 
     var botoes = [];
@@ -165,7 +191,6 @@
       grupo.appendChild(b);
       botoes.push(b);
     });
-    grupo.hidden = false;
 
     grupo.addEventListener('click', function (event) {
       var chip = event.target.closest('.chip');
@@ -208,7 +233,7 @@
       var dados = window.jsyaml.load(texto) || {};
       montaPerfil(dados.perfil);
       montaRedes(dados.redes);
-      montaAchadinhos(dados.achadinhos);
+      montaSecoes(dados.secoes);
       montaAviso(dados.aviso);
       montaRodape(dados.rodape);
     })
