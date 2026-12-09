@@ -1,0 +1,124 @@
+# =====================================================================
+#  DADOS DO SITE NateJorgeK
+#  Edite só este arquivo para mudar o site. Não precisa mexer no HTML.
+#
+#  Regrinhas do formato (YAML):
+#  - A ordem dos itens aqui é a ordem em que aparecem no site.
+#  - Respeite os espaços no começo das linhas (use espaços, não TAB).
+#  - Cada item de uma lista começa com "- " (hífen e espaço).
+#  - Se um texto tiver dois-pontos ":" ou "#", coloque ele entre aspas.
+#  - Linhas que começam com "#" são comentários e não aparecem no site.
+# =====================================================================
+
+
+# ---------- Perfil ----------
+perfil:
+  nome: NateJorgeK
+  bio: |
+    Vida simples, natural e cheia de achadinhos.
+    Aqui ficam nossos vídeos e as coisinhas que a gente usa e ama.
+  foto: images/natejorgek.jpg
+  foto_2x: images/natejorgek@2x.jpg      # versão maior para telas nítidas (opcional)
+  legenda_foto: nós dois ♡
+  descricao_foto: "NateJorgeK: casal sorrindo, abraçado, com fundo cor de terra"
+
+
+# ---------- Redes sociais ----------
+# rede: instagram, tiktok, youtube, whatsapp, pinterest, email ou link
+# cor: blush, sage, butter, peach ou lavender
+redes:
+  - rede: instagram
+    titulo: Instagram
+    subtitulo: "@natejorgek"
+    link: https://www.instagram.com/natejorgek
+    cor: blush
+
+  - rede: tiktok
+    titulo: TikTok
+    subtitulo: "@natejorgek"
+    link: https://www.tiktok.com/@natejorgek
+    cor: sage
+
+  - rede: youtube
+    titulo: YouTube
+    subtitulo: vídeos novos toda semana
+    link: https://www.youtube.com/@natejorgek
+    cor: butter
+
+
+# ---------- Achadinhos da Shopee ----------
+achadinhos:
+  titulo: achadinhos da Shopee
+  texto: Coisas que a gente testou, usa no dia a dia e indica de coração.
+
+  # Os botões de filtro. Use os mesmos nomes no campo "categoria" dos produtos.
+  # Deixe a lista vazia ( categorias: [] ) para esconder o filtro.
+  categorias:
+    - casa
+    - cozinha
+    - beleza
+    - plantas
+
+  # COMO ADICIONAR UM PRODUTO: copie um bloco inteiro (do "- nome" até o "cor")
+  # e cole embaixo do último, trocando as informações.
+  #   nome:      nome do produto (obrigatório)
+  #   frase:     frase curtinha escrita à mão (opcional)
+  #   link:      seu link de afiliado da Shopee (obrigatório)
+  #   categoria: uma das categorias acima (opcional)
+  #   foto:      caminho da foto, ex.: images/produtos/vela.jpg (opcional)
+  #   emoji:     aparece no lugar da foto, se não tiver foto (opcional)
+  #   cor:       fundo do card sem foto: blush, sage, butter, peach ou lavender (opcional)
+  #   botao:     texto do botão (opcional, padrão "ver na Shopee →")
+  produtos:
+    - nome: Vela aromática de soja
+      frase: cheirinho de casa limpa
+      link: https://s.shopee.com.br/SEU-LINK-1
+      categoria: casa
+      emoji: 🕯️
+      cor: peach
+
+    - nome: Potes de vidro herméticos
+      frase: despensa organizada
+      link: https://s.shopee.com.br/SEU-LINK-2
+      categoria: cozinha
+      emoji: 🫙
+      cor: sage
+
+    - nome: Óleo vegetal para cabelo
+      frase: nossos cachos agradecem
+      link: https://s.shopee.com.br/SEU-LINK-3
+      categoria: beleza
+      emoji: 🧴
+      cor: blush
+
+    - nome: Vaso de cerâmica rústico
+      frase: pra plantinha da janela
+      link: https://s.shopee.com.br/SEU-LINK-4
+      categoria: plantas
+      emoji: 🪴
+      cor: butter
+
+    - nome: Kit utensílios de bambu
+      frase: bonito e sem plástico
+      link: https://s.shopee.com.br/SEU-LINK-5
+      categoria: cozinha
+      emoji: 🥄
+      cor: lavender
+
+    - nome: Cesto de palha organizador
+      frase: esconde a bagunça com charme
+      link: https://s.shopee.com.br/SEU-LINK-6
+      categoria: casa
+      emoji: 🧺
+      cor: sage
+
+
+# ---------- Aviso de afiliado ----------
+aviso: >
+  **Transparência:** os links da Shopee são de afiliado.
+  Se você comprar por eles, a gente ganha uma pequena comissão
+  *sem nenhum custo extra pra você*. Obrigado por apoiar! ♡
+
+
+# ---------- Rodapé ----------
+rodape: feito com carinho por NateJorgeK
